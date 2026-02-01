@@ -1,0 +1,149 @@
+<div id="section-pembayaran" class="page" style="background: #ffffff; min-height: 100vh; width: 100%; max-width: 500px; margin: 0 auto; padding: 20px 15px; font-family: 'Inter', sans-serif; position: relative; box-sizing: border-box;">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <div style="width: 100%; text-align: center; margin-top: 20px;">
+        <div style="margin-bottom: 15px;">
+            <i class="fas fa-crown" style="font-size: 5rem; color: #f59e0b; filter: drop-shadow(0 10px 15px rgba(245, 158, 11, 0.4));"></i>
+        </div>
+
+        <h1 style="color: #1e3a8a; font-size: 2rem; font-weight: 800; margin-bottom: 20px; letter-spacing: -1px; line-height: 1.1;">AKTIVASI<br>AKUN</h1>
+
+        <div style="background: #f8fafc; border: 3px solid #e2e8f0; border-radius: 30px; padding: 30px 15px; margin-bottom: 30px; box-shadow: 0 10px 25px rgba(0,0,0,0.05);">
+            <p style="color: #64748b; font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 10px;">Masa Aktif: 120 Hari</p>
+            <h1 style="color: #1e3a8a; font-size: 3.5rem; font-weight: 900; margin: 0; letter-spacing: -2px;"><span style="font-size: 1.5rem; vertical-align: middle;">Rp</span> 15.000</h1>
+
+            <button style="margin-top: 25px; background: #ffffff; color: #2563eb; border: 2px solid #2563eb; padding: 15px 15px; border-radius: 15px; font-weight: 800; font-size: 0.9rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; box-shadow: 0 6px 0 #1d4ed8;" onclick="togglePayModal('benefitsModal', true)">
+                <i class="fas fa-star" style="color: #f59e0b; font-size: 1.2rem;"></i> KEUNTUNGAN AKUN PREMIUM
+            </button>
+        </div>
+
+        <button style="width: 100%; background: #10b981; color: white; border: none; padding: 20px; border-radius: 20px; font-size: 1.5rem; font-weight: 800; cursor: pointer; box-shadow: 0 10px 0 #059669, 0 20px 40px rgba(16, 185, 129, 0.3); text-transform: uppercase;" onclick="togglePayModal('paymentMethodsModal', true)">
+            BAYAR SEKARANG
+        </button>
+    </div>
+</div>
+
+<div id="benefitsModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); z-index: 10001; align-items: flex-end;">
+    <div style="background: white; width: 100%; max-width: 500px; margin: 0 auto; border-radius: 30px 30px 0 0; padding: 30px 20px; max-height: 85vh; overflow-y: auto;">
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #1e3a8a; margin-bottom: 25px; text-align: center;">Manfaat Akun Premium</h2>
+        <div style="display: flex; flex-direction: column; gap: 20px; text-align: left; font-size: 1rem; color: #475569; line-height: 1.5;">
+            <p><strong>1. Tugas tanpa batas:</strong> user akan disuguhkan dengan ratusan tugas setiap hari untuk menghasilkan cuan dengan mudah</p>
+            <p><strong>2. Support bantuan AI CS Laura:</strong> sistem AI pintar siap membantu kendala user secara instan.</p>
+            <p><strong>3. Antisipasi sistem eror:</strong> akun dijaga ketat agar pengerjaan tugas dan penarikan dana selalu lancar.</p>
+            <p><strong>4. Penarikan dana instan:</strong> cair tanpa potongan admin, minimal 10.000, kapanpun tanpa jadwal.</p>
+        </div>
+        <button style="width: 100%; padding: 18px; background: #1e3a8a; color: white; border: none; border-radius: 15px; font-weight: 800; font-size: 1.1rem; margin-top: 25px;" onclick="togglePayModal('benefitsModal', false)">SAYA MENGERTI</button>
+    </div>
+</div>
+
+<div id="paymentMethodsModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); z-index: 10002; align-items: flex-end;">
+    <div style="background: white; width: 100%; max-width: 500px; margin: 0 auto; border-radius: 30px 30px 0 0; padding: 30px 20px; max-height: 80vh; overflow-y: auto;">
+        <h2 style="font-size: 1.6rem; font-weight: 800; color: #1e3a8a; text-align: center; margin-bottom: 25px;">Pilih Metode</h2>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div onclick="jalankanQRIS()" style="border: 2px solid #10b981; padding: 18px; border-radius: 18px; display: flex; align-items: center; gap: 15px; background: #f0fdf4; cursor: pointer;">
+                <i class="fas fa-qrcode" style="font-size: 2rem; color: #10b981;"></i>
+                <span style="font-size: 1.1rem; font-weight: 800;">QRIS (Instan)</span>
+            </div>
+            <div onclick="jalankanRepair('Transfer Bank')" style="border: 2px solid #f1f5f9; padding: 18px; border-radius: 18px; display: flex; align-items: center; gap: 15px; opacity: 0.7;">
+                <i class="fas fa-university" style="font-size: 2rem; color: #94a3b8;"></i>
+                <span style="font-size: 1.1rem; font-weight: 800; color: #94a3b8;">Transfer Bank</span>
+            </div>
+            <div onclick="jalankanRepair('Alfamart')" style="border: 2px solid #f1f5f9; padding: 18px; border-radius: 18px; display: flex; align-items: center; gap: 15px; opacity: 0.7;">
+                <i class="fas fa-store" style="font-size: 2rem; color: #94a3b8;"></i>
+                <span style="font-size: 1.1rem; font-weight: 800; color: #94a3b8;">Alfamart</span>
+            </div>
+        </div>
+        <button style="width: 100%; padding: 18px; background: #f1f5f9; margin-top: 20px; border-radius: 15px; border: none; font-weight: 700; font-size: 1rem;" onclick="togglePayModal('paymentMethodsModal', false)">KEMBALI</button>
+    </div>
+</div>
+
+<div id="qrisDisplayModal" style="display: none; position: fixed; inset: 0; background: #f1f5f9; z-index: 10004; flex-direction: column; align-items: center; padding: 40px 20px; overflow-y: auto;">
+    <h2 style="color: #1e3a8a; font-size: 1.6rem; font-weight: 800; margin-bottom: 20px;">QRIS SCANNER</h2>
+    <div style="background: white; padding: 20px; border-radius: 30px; width: 100%; max-width: 350px; text-align: center; box-shadow: 0 15px 30px rgba(0,0,0,0.08);">
+        <img src="myqris.png" style="width: 100%; height: auto; border-radius: 10px;">
+        <div style="margin-top: 15px; background: #fef2f2; padding: 12px; border-radius: 12px;">
+            <p style="color: #ef4444; font-weight: 800; margin: 0; font-size: 1.1rem;">TOTAL: Rp 15.000</p>
+        </div>
+    </div>
+    <div style="width: 100%; max-width: 350px; margin-top: 30px; display: flex; flex-direction: column; gap: 12px;">
+        <button onclick="jalankanCekMutasi()" style="width: 100%; padding: 18px; background: #10b981; color: white; border: none; border-radius: 15px; font-weight: 800; font-size: 1.2rem;">CEK STATUS PEMBAYARAN</button>
+        <button onclick="togglePayModal('qrisDisplayModal', false)" style="width: 100%; padding: 15px; background: white; color: #ef4444; border: 2px solid #ef4444; border-radius: 15px; font-weight: 800; font-size: 1.1rem;">BATAL</button>
+    </div>
+</div>
+
+<div id="qrisLoadingModal" style="display: none; position: fixed; inset: 0; background: white; z-index: 10003; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+    <div class="custom-loader"></div>
+    <h3 style="font-size: 1.2rem; color: #1e3a8a; font-weight: 800; margin-top: 20px; padding: 0 20px;">Menyiapkan pembayaran...</h3>
+</div>
+
+<div id="repairModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 10005; align-items: center; justify-content: center; padding: 20px;">
+    <div style="background: white; border-radius: 30px; padding: 30px 20px; text-align: center; width: 100%; max-width: 400px;">
+        <i class="fas fa-tools" style="font-size: 3rem; color: #f59e0b; margin-bottom: 20px;"></i>
+        <h3 id="mtName" style="font-size: 1.5rem; font-weight: 800; color: #1e3a8a; margin-bottom: 10px;">Maintenance</h3>
+        <p style="font-size: 1rem; color: #64748b; margin-bottom: 25px;">Metode ini sedang dalam perbaikan.</p>
+        <button style="width: 100%; padding: 15px; background: #1e3a8a; color: white; border-radius: 15px; border: none; font-weight: 800;" onclick="togglePayModal('repairModal', false)">SAYA MENGERTI</button>
+    </div>
+</div>
+
+<div id="cloudLoadingModal" style="display: none; position: fixed; inset: 0; background: rgba(255,255,255,0.98); z-index: 10006; flex-direction: column; align-items: center; justify-content: center; padding: 20px;">
+    <div class="custom-loader" style="border-top-color: #1e3a8a;"></div>
+    <h2 style="color: #1e3a8a; font-weight: 800; font-size: 1.3rem; margin-top: 20px;">MENGECEK MUTASI...</h2>
+    <div style="width: 200px; height: 8px; background: #e2e8f0; border-radius: 10px; margin-top: 20px; overflow: hidden;">
+        <div id="cloudProgressBar" style="width: 0%; height: 100%; background: #1e3a8a; transition: width 0.3s;"></div>
+    </div>
+</div>
+
+<div id="failedModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 10007; align-items: center; justify-content: center; padding: 20px;">
+    <div style="background: white; border-radius: 30px; padding: 35px 25px; text-align: center; width: 100%; max-width: 400px;">
+        <div style="width: 80px; height: 80px; background: #fef2f2; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; border: 3px solid #fecaca;">
+            <i class="fas fa-times" style="font-size: 3rem; color: #ef4444;"></i>
+        </div>
+        <h3 style="font-size: 1.5rem; font-weight: 800; color: #991b1b; margin-bottom: 10px;">PEMBAYARAN GAGAL</h3>
+        <p style="font-size: 1rem; color: #475569; margin-bottom: 25px;">Tidak ada riwayat pembayaran terdeteksi.</p>
+        <button style="width: 100%; padding: 18px; background: #ef4444; color: white; border-radius: 15px; border: none; font-weight: 800;" onclick="togglePayModal('failedModal', false)">COBA LAGI</button>
+    </div>
+</div>
+
+<style>
+    .custom-loader { width: 50px; height: 50px; border: 5px solid #f3f3f3; border-top: 5px solid #10b981; border-radius: 50%; animation: spinFull 1s linear infinite; }
+    @keyframes spinFull { to { transform: rotate(360deg); } }
+</style>
+
+<script>
+    function togglePayModal(id, show) {
+        const modal = document.getElementById(id);
+        if(modal) modal.style.display = show ? 'flex' : 'none';
+    }
+
+    function jalankanRepair(name) {
+        document.getElementById('mtName').innerText = name;
+        togglePayModal('repairModal', true);
+    }
+
+    function jalankanQRIS() {
+        togglePayModal('paymentMethodsModal', false);
+        togglePayModal('qrisLoadingModal', true);
+        setTimeout(() => {
+            togglePayModal('qrisLoadingModal', false);
+            togglePayModal('qrisDisplayModal', true);
+        }, 2000);
+    }
+
+    function jalankanCekMutasi() {
+        togglePayModal('cloudLoadingModal', true);
+        let w = 0;
+        const bar = document.getElementById('cloudProgressBar');
+        const interval = setInterval(() => {
+            if (w >= 100) {
+                clearInterval(interval);
+                togglePayModal('cloudLoadingModal', false);
+                togglePayModal('failedModal', true);
+                bar.style.width = '0%';
+            } else {
+                w += 10;
+                bar.style.width = w + '%';
+            }
+        }, 300);
+    }
+</script>
